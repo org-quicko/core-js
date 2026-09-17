@@ -28,5 +28,6 @@
 		"resolveJsonModule": true
 	},
 	"include": ["**/*"],
-	"exclude": ["node_modules", "dist"]
+	// Jest type-checks cache tests separately using standard decorators.
+	"exclude": ["node_modules", "dist", "tests/cache"]
 }
