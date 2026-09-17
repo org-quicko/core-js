@@ -1,6 +1,6 @@
 {
 	"name": "@org-quicko/core",
-	"version": "2.0.7",
+	"version": "2.1.0-alpha",
 	"description": "A library in typescript for common entities and utilities across Quicko",
 	"author": "Quicko",
 	"repository": {
@@ -23,6 +23,7 @@
 		"lint:fix": "eslint . --fix",
 		"prebuild": "npm run clean && npm run lint",
 		"build": "rollup -c",
+		"publish-snapshot": "npm --userconfig ~/npmrc/snapshot.npmrc publish --registry=https://artifacts.quicko.company/repository/npm-snapshots/ --tag alpha",
 		"test": "set NODE_ENV=local && node --experimental-vm-modules node_modules/jest/bin/jest.js",
 		"test:date:util": "set NODE_ENV=local && node --experimental-vm-modules node_modules/jest/bin/jest.js run ./tests/DateUtil.test.ts"
 	},
@@ -46,6 +47,14 @@
 				"require": "./dist/cjs/beans/index.cjs"
 			},
 			"default": "./dist/browser/beans/index.js"
+		},
+		"./cache": {
+			"types": "./dist/types/src/cache/index.d.ts",
+			"node": {
+				"import": "./dist/esm/cache/index.js",
+				"require": "./dist/cjs/cache/index.cjs"
+			},
+			"default": "./dist/browser/cache/index.js"
 		},
 		"./types": {
 			"types": "./dist/types/src/types/index.d.ts",
@@ -93,6 +102,7 @@
 	},
 	"dependencies": {
 		"@date-fns/tz": "^1.1.2",
+		"@isaacs/ttlcache": "^2.1.5",
 		"class-transformer": "^0.5.1",
 		"class-validator": "^0.14.1",
 		"date-fns": "^4.1.0",
