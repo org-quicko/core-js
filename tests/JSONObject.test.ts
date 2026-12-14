@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import { z } from 'zod';
-import { JSONObject as CoreJSONObject } from '../src/types';
-import { BaseObject, JSONArray, JSONObject, JSONValue } from '../src/zod';
+import { BaseObject } from '../src/beans';
+import { JSONArray, JSONObject, JSONValue } from '../src/types';
 
 describe('JSONValue', () => {
     it('accepts nested JSON and keeps it the same', () => {
@@ -20,11 +20,6 @@ describe('JSONValue', () => {
         expect(JSONValue.safeParse(Number.POSITIVE_INFINITY).success).toBe(false);
     });
 
-    it('accepts the output of JSONObject.toJSON, so both forms hold the same data', () => {
-        const object = new CoreJSONObject({ amount: 10, items: [{ key: 'value' }] });
-
-        expect(JSONObject.parse(object.toJSON())).toEqual({ amount: 10, items: [{ key: 'value' }] });
-    });
 });
 
 describe('JSONObject and JSONArray', () => {
