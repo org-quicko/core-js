@@ -27,4 +27,9 @@ describe('JSONObject and JSONArray', () => {
         expect(JSONArray.safeParse([1, { a: 1 }]).success).toBe(true);
         expect(JSONArray.safeParse({ a: 1 }).success).toBe(false);
     });
+
+    it('accept an undefined key in an object, but not an undefined item in an array', () => {
+        expect(JSONObject.safeParse({ a: 1, b: undefined }).success).toBe(true);
+        expect(JSONArray.safeParse([1, undefined]).success).toBe(false);
+    });
 });

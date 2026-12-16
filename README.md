@@ -42,7 +42,7 @@ const id = payment.id;
 
 - `BaseObject` is a zod schema, not a class. Use `BaseObject.extend({...})` in place of `extends BaseObject`, and `object.id` in place of `object.getId()`. Read and write the keys with dot notation.
 - `JSONObject` and `JSONArray` are zod schemas and plain JSON types, not `Map` and `Array` classes. Read a value with `object.key` in place of `object.getString('key')`. Use `JSONObject.parse(value)` to check a value.
-- `JSONValue` does not include `undefined`.
+- `JSONValue` does not include `undefined`. A `JSONObject` key may be `undefined`, as an optional key is.
 - The `@org-quicko/core/zod` entry point is removed. Its contents are in `@org-quicko/core/beans` and `@org-quicko/core/types`.
 - Remove `class-transformer`, `class-validator` and `reflect-metadata` if no other code uses them.
 
