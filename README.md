@@ -16,13 +16,14 @@ npm install @org-quicko/core zod
 
 ## Usage
 
-`BaseObject` is a zod schema, and it has a type with the same name. For JSON values, use `z.json()` from zod.
+The beans and types are zod schemas, and each schema has a type with the same name.
 
 ```ts
 import { z } from 'zod';
 import { BaseObject } from '@org-quicko/core/beans';
+import { JSONObject } from '@org-quicko/core/types';
 
-const Payment = BaseObject.extend({ amount: z.number(), details: z.record(z.string(), z.json()).optional() });
+const Payment = BaseObject.extend({ amount: z.number(), details: JSONObject.optional() });
 type Payment = z.infer<typeof Payment>;
 
 const payment: Payment = Payment.parse(json); // throws a ZodError if the JSON does not match
@@ -32,7 +33,7 @@ const id = payment.id;
 | Entry point | Contents |
 |---|---|
 | `@org-quicko/core/beans` | `BaseObject` |
-| `@org-quicko/core/types` | `LoggingLevel`, `SortOrder` |
+| `@org-quicko/core/types` | `JSONValue`, `JSONObject`, `JSONArray`, `LoggingLevel`, `SortOrder` |
 | `@org-quicko/core/utils` | `DateUtil` |
 | `@org-quicko/core/exceptions` | `BaseException` and the other exceptions |
 | `@org-quicko/core/logger` | `LoggerFactory` (Node.js only) |
@@ -40,8 +41,9 @@ const id = payment.id;
 ## Migrate from 2.x
 
 - `BaseObject` is a zod schema, not a class. Use `BaseObject.extend({...})` in place of `extends BaseObject`, and `object.id` in place of `object.getId()`. Read and write the keys with dot notation.
-- `JSONObject`, `JSONArray` and `JSONValue` are removed. Use plain JSON objects and arrays, and read a value with `object.key` in place of `object.getString('key')`. To check JSON, use `z.json()`, `z.record(z.string(), z.json())` and `z.array(z.json())` from zod.
-- The `@org-quicko/core/zod` entry point is removed. Import `BaseObject` from `@org-quicko/core/beans`.
+- `JSONObject` and `JSONArray` are zod schemas and plain JSON types, not `Map` and `Array` classes. Read a value with `object.key` in place of `object.getString('key')`. Use `JSONObject.parse(value)` to check a value.
+- `JSONValue` does not include `undefined`.
+- The `@org-quicko/core/zod` entry point is removed. Its contents are in `@org-quicko/core/beans` and `@org-quicko/core/types`.
 - Remove `class-transformer`, `class-validator` and `reflect-metadata` if no other code uses them.
 
 ## Local Development
