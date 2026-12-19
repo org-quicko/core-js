@@ -8,6 +8,42 @@ Foundational TypeScript library used across Quicko for shared beans, types, util
 npm install @org-quicko/core
 ```
 
+Install `zod` (4.x) too. It is a peer dependency.
+
+```bash
+npm install @org-quicko/core zod
+```
+
+## Usage
+
+The beans are zod schemas, and each schema has a type with the same name.
+
+```ts
+import { z } from 'zod';
+import { BaseObject } from '@org-quicko/core/beans';
+
+const Payment = BaseObject.extend({ amount: z.number(), details: z.json().optional() });
+type Payment = z.infer<typeof Payment>;
+
+const payment: Payment = Payment.parse(json); // throws a ZodError if the JSON does not match
+const id = payment.id;
+```
+
+| Entry point | Contents |
+|---|---|
+| `@org-quicko/core/beans` | `BaseObject` |
+| `@org-quicko/core/types` | `LoggingLevel`, `SortOrder` |
+| `@org-quicko/core/utils` | `DateUtil` |
+| `@org-quicko/core/exceptions` | `BaseException` and the other exceptions |
+| `@org-quicko/core/logger` | `LoggerFactory` (Node.js only) |
+
+## Migrate from 2.x
+
+- `BaseObject` is a zod schema, not a class. Use `BaseObject.extend({...})` in place of `extends BaseObject`, and `object.id` in place of `object.getId()`. Read and write the keys with dot notation.
+- `JSONObject`, `JSONArray` and `JSONValue` are removed. Use `z.json()` from zod for a JSON value, `z.record(z.string(), z.json())` for a JSON object and `z.array(z.json())` for a JSON array. Read a value with `object.key` in place of `object.getString('key')`.
+- The `@org-quicko/core/zod` entry point is removed. Use `@org-quicko/core/beans` in its place.
+- Remove `class-transformer`, `class-validator` and `reflect-metadata` if no other code uses them.
+
 ## Local Development
 
 ```bash
@@ -36,8 +72,8 @@ PR titles are used in release notes, and labels (`major`, `minor`, `patch`) driv
 
 Example:
 
-- `package.json`: `2.0.5`
-- release tag: `v2.0.5`
+- `package.json`: `3.0.0`
+- release tag: `v3.0.0`
 
 When the release is published, GitHub Actions will:
 
