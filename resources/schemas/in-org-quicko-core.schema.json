@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "@org-quicko/core",
+  "title": "@in-org-quicko/core",
   "$defs": {},
   "definitions": {
     "SortOrder": {
@@ -47,7 +47,7 @@
     }
   },
   "metadata": {
-    "x-typescript-package": "@org-quicko/core"
+    "x-typescript-package": "@in-org-quicko/core"
   },
   "oneOf": [
     {
